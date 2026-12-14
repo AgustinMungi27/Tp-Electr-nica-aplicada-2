@@ -13,7 +13,7 @@ Ingeniería Electrónica · UTN Facultad Regional Córdoba · Cohorte 2026
 
 | Nombre | GitHub |
 | --- | --- |
-| Pedro Agustín Mungi | Sin cuenta |
+| Pedro Agustín Mungi | [@AgustinMungi27](https://github.com/AgustinMungi27)   |
 | Tomás Aguirre | [@TomasAguirre37](https://github.com/TomasAguirre37) |
 | Agustín Coronel | Sin cuenta |
 
