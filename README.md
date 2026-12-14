@@ -102,6 +102,16 @@ En la Blue Pill, **EXTI0** detecta los flancos ascendentes y **TIM2** proporcion
 
 En el primer ensayo, la aplicación mostró **3378 rpm** y el VA8030 indicó **3381 rpm**. Las lecturas de la tabla enlazan a las fotos de los tres ensayos.
 
+
+
+https://github.com/user-attachments/assets/7eeb4236-ab5c-450e-af42-859f9eb02b09
+
+
+
+https://github.com/user-attachments/assets/0562edb6-7e46-4e27-a8e8-bfa79f0e5164
+
+
+
 | Prototipo e interfaz USB | Tacómetro de referencia |
 |:---:|:---:|
 | [<img src="./fotos/ensayo-1-pc.jpg" width="240" alt="Aplicación de la Blue Pill con una lectura de 3378 rpm">](./fotos/ensayo-1-pc.jpg) | [<img src="./fotos/ensayo-1-patron.jpg" width="240" alt="VA8030 con una lectura de 3381 rpm">](./fotos/ensayo-1-patron.jpg) |
