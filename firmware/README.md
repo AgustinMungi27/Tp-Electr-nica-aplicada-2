@@ -1,34 +1,5 @@
 # Tacometro optico TCRT5000 + Blue Pill + FreeRTOS + USB
 
-## Cambio principal de esta version
-
-Esta version **NO usa UART/USART** y no necesita FTDI, CP2102 ni ningun adaptador USB-UART.
-
-La comunicacion entre la PC y la STM32F103C8T6 se realiza directamente por el conector **micro-USB de la Blue Pill** usando el periferico USB Full-Speed del STM32:
-
-- **PA11 = USB D-**
-- **PA12 = USB D+**
-- El cable micro-USB conecta directamente Blue Pill <-> PC.
-- Windows puede mostrar el dispositivo como un puerto COM porque el firmware implementa **USB CDC ACM (Virtual COM)**. Esto es solo la interfaz del driver de Windows: **el hardware USART de la STM32 no se utiliza**.
-
-El firmware usa VID/PID de desarrollo `CAFE:4001` y se identifica como `BluePill RTOS Tachometer`.
-
-## Conexion del tacometro
-
-La salida del circuito LTspice se conecta asi:
-
-```text
-TCRT5000 + acondicionamiento
-          |
-          +---- OUT_DIGITAL (0 a 3.3 V) ----> PA0 Blue Pill
-          |
-         GND -------------------------------> GND Blue Pill
-
-Blue Pill micro-USB ------------------------> USB PC
-```
-
-No conectar `OUT_DIGITAL` a PA11/PA12. Esos dos pines pertenecen al USB.
-
 ## Funciones implementadas
 
 El firmware reproduce las funciones relevantes del tacometro de referencia:
@@ -73,11 +44,8 @@ Carpeta `pc/`:
 En Windows:
 
 1. Conectar la Blue Pill por micro-USB.
-2. Esperar a que Windows enumere `BluePill RTOS Tachometer`.
+2. Esperar a que Windows detecte la placa.
 3. Ejecutar `pc/INICIAR_TACOMETRO.bat`.
-4. El programa busca automaticamente VID `CAFE`, PID `4001`.
-
-Aunque Windows le asigne un nombre `COMx`, ese puerto es **USB CDC**, no UART fisico. PA9 y PA10 quedan libres.
 
 ## Tareas FreeRTOS
 
@@ -133,8 +101,6 @@ make flash-cs32
 make flash-original
 ```
 
-El ST-Link solo se usa para **grabar/debuggear**. Una vez grabado el firmware, la comunicacion normal con la aplicacion de PC se hace exclusivamente por el micro-USB de la Blue Pill.
-
 ## Nota importante sobre algunas Blue Pill clon
 
 Algunas placas clon llevan un valor incorrecto en la resistencia pull-up de USB D+. Si la PC no detecta absolutamente ningun dispositivo aunque el firmware este correctamente grabado, revisar la resistencia de pull-up de D+ de la placa. En una Blue Pill correcta, el USB FS utiliza una pull-up aproximada de 1.5 kohm hacia 3.3 V en D+.
@@ -148,4 +114,3 @@ Algunas placas clon llevan un valor incorrecto en la resistencia pull-up de USB 
 | USB D+ | PA12 |
 | SWDIO para programacion | PA13 |
 | SWCLK para programacion | PA14 |
-| USART1 PA9/PA10 | **No utilizado** |
