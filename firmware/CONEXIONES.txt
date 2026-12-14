@@ -1,0 +1,20 @@
+CONEXIONES - TACOMETRO USB BLUE PILL
+====================================
+
+SENSOR / ACONDICIONAMIENTO:
+  OUT_DIGITAL (0..3.3 V)  ---> PA0
+  GND                     ---> GND
+
+PC:
+  Cable micro-USB de datos ---> conector micro-USB de Blue Pill
+
+USB INTERNO STM32F103:
+  PA11 = USB D-
+  PA12 = USB D+
+
+NO USAR:
+  PA9 / PA10 para este proyecto. USART1 no se utiliza.
+  No hace falta FTDI ni CP2102.
+
+PROGRAMACION:
+  ST-Link -> SWDIO PA13, SWCLK PA14, GND, 3.3 V segun su conexion habitual.

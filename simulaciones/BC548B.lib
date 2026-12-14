@@ -1,0 +1,13 @@
+* ============================================================================
+* Modelo SPICE para Transistor NPN BC548B (Motorola Datasheet BC546/D)
+* Parametros verificados contra hoja de datos:
+*   VCEO = 30 V, IC_max = 100 mA, PD = 625 mW
+*   hFE (IC=2mA, VCE=5V): min 200, typ 290, max 450 (BF=300)
+*   VCE(sat) typ 0.09 V (max 0.25 V) @ IC=10mA, IB=0.5mA
+*   VBE(on) typ 0.65 V @ IC=2mA; fT typ 300 MHz; Cobo=1.7pF, Cibo=10pF
+* ============================================================================
+.MODEL BC548B NPN(IS=2.39E-14 BF=300 NF=1.0 VAF=63 IKF=0.15
++ ISE=1.8E-14 NE=1.5 BR=6 NR=1.0 VAR=12 IKR=0.05
++ RB=10 RE=0.6 RC=1.0 CJE=11.5p VJE=0.75 MJE=0.33
++ CJC=4.5p VJC=0.75 MJC=0.33 TF=4.5E-10 TR=50E-9
++ XTB=1.5 Vceo=30 Icrating=100m mfg=Motorola)

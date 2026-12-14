@@ -1,0 +1,31 @@
+* ============================================================================
+* Modelo SPICE para Sensor Optico Reflexivo Vishay TCRT5000 / TCRT5000L
+* Calibrado a hoja de datos Vishay Document Number 83760 (Rev. 1.6):
+*   LED IR (950 nm): VF ~ 1.12V @ 10mA, 1.15V @ 17.5mA, 1.25V @ 60mA, Cj=17pF
+*   Fototransistor: VCEO=70V, ICEO=10nA typ, VCE(sat)<=0.4V @ IF=10mA, IC=0.1mA
+*   CTR tipico (espejo plano, D=12mm / d=5mm, IF=10mA): 10% (IC=1.0mA typ)
+*
+* Pines del subcircuito TCRT5000:
+*   1=ANODE   (Anodo del LED IR)
+*   2=CATHODE (Catodo del LED IR)
+*   3=COLL    (Colector del fototransistor)
+*   4=EMIT    (Emisor del fototransistor)
+*   5=OPT_IN  (Entrada de reflectancia optica en Voltios: 1.0 V = espejo d=5mm)
+* ============================================================================
+.SUBCKT TCRT5000 ANODE CATHODE COLL EMIT OPT_IN PARAMS: CTR_MAX=0.10 I_AMB=0
+V_SENSE ANODE LED_INT 0
+D_IR LED_INT CATHODE D_TCRT_IR
+
+R_OPT OPT_IN 0 1Meg
+B_PHOTO COLL BASE I=(I(V_SENSE)*CTR_MAX*V(OPT_IN) + I_AMB)*tanh(max(V(COLL)-V(EMIT),0)/0.1)/101
+
+Q_PT COLL BASE EMIT Q_TCRT_PT
+R_BE BASE EMIT 100Meg
+
+.MODEL D_TCRT_IR D(IS=4.20e-15 N=1.5 RS=1.5 CJO=17p BV=5 IBV=10u)
+.MODEL Q_TCRT_PT NPN(IS=1e-14 BF=100 VAF=80 BR=2 RC=5 RE=1 CJE=5p CJC=5p TF=1.5u TR=10u)
+.ENDS TCRT5000
+
+* Modelos discretos utilizados en el bloque sensor del esquematico principal
+.MODEL D_IR D(IS=4.20e-15 N=1.5 RS=1.5 CJO=17p BV=5 IBV=10u)
+.MODEL Q_PHOTO NPN(IS=1e-14 BF=100 VAF=80 BR=2 RC=5 RE=1 CJE=5p CJC=5p TF=1.5u TR=10u)
