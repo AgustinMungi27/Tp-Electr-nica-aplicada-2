@@ -1,0 +1,45 @@
+* ============================================================================
+* Macromodelo SPICE para LM358 (Compatible con simbolo LTspice OpAmps\opamp2)
+* Orden de pines: 1=IN+  2=IN-  3=VCC  4=VEE  5=OUT
+* Caracteristicas tipicas (VCC=5V, VEE=0V, 25C):
+*   AOL ~ 100 dB (1e5 V/V), GBW ~ 1.0 MHz, SR ~ 0.5 V/us
+*   VOH ~ VCC - 1.5 V (~3.5 V con 5V), VOL ~ VEE + 15 mV (carga liviana)
+*   Ibias ~ 45 nA (etapa diferencial PNP), Iq ~ 0.5 mA por operacional
+* ============================================================================
+.SUBCKT LM358 INP INM VCC VEE OUT
+E_MID MID 0 VALUE={(V(VCC)+V(VEE))/2}
+R_MID MID 0 1Meg
+
+* Impedancia diferencial y corriente de polarizacion de entrada
+R_IN INP INM 2Meg
+C_IN INP INM 2p
+I_BP VCC INP 45n
+I_BM VCC INM 45n
+R_G1 INP VEE 100Meg
+R_G2 INM VEE 100Meg
+
+* Consumo de corriente de reposo por seccion (~0.5 mA)
+I_Q VCC VEE 0.5m
+
+* Etapa diferencial con limitacion suave de Slew Rate (SR = 15uA/30pF = 0.5 V/us)
+* gm = 15u * 12.566 = 188.5 uS -> GBW = 1.00 MHz, AOL = 100 dB
+B_DIFF MID GAIN I=15u*tanh(12.566*(V(INP)-V(INM)))
+R_GAIN GAIN MID 530Meg
+C_COMP GAIN MID 30p
+
+* Limitacion de excursion de salida del LM358:
+* VOH_max ~ VCC - 1.50 V (~3.50 V con VCC=5V), VOL_min ~ VEE + 15 mV
+V_CLH VCC CLAMP_HI 1.93
+V_CLL CLAMP_LO VEE 0.445
+D_HI GAIN CLAMP_HI D_CLAMP
+D_LO CLAMP_LO GAIN D_CLAMP
+
+* Polo secundario (~2 MHz) y resistencia de salida (~50 ohm)
+E_BUF BUF 0 GAIN 0 1
+R_P2 BUF P2 1k
+C_P2 P2 0 80p
+E_OUT OUT_INT 0 P2 0 1
+R_OUT OUT_INT OUT 50
+
+.MODEL D_CLAMP D(IS=1e-12 N=1 RS=10)
+.ENDS LM358
